@@ -45,7 +45,7 @@ exitsplain rules
 exitsplain rules --tag docker
 ```
 
-The first release ships 28 rules for common shell, npm, Python, Git, Docker,
+The built-in catalog contains 29 rules for common shell, npm, Python, Git, Docker,
 Rust, Go, Java, and Gradle failures.
 
 ## Contributing

@@ -3,6 +3,21 @@
   "description": "Git failures.",
   "rules": [
     {
+      "id": "git-ref-value-mismatch",
+      "title": "The Git reference changed before it could be updated",
+      "summary": "Git expected the reference to point at one object, but found a different value when it tried to lock it.",
+      "confidence": 98,
+      "matchers": {
+        "all": [],
+        "any": ["cannot lock ref '[^'\\r\\n]+': is at [0-9a-f]{7,64} but expected [0-9a-f]{7,64}\\b"],
+        "none": []
+      },
+      "causes": ["Another Git process updated the same reference.", "The operation started with an outdated view of the reference."],
+      "actions": ["Check whether a background fetch or another Git operation is still running.", "Inspect the named reference with git show-ref --verify <ref>. Retry the original operation only after checking the new value."],
+      "docs": ["https://git-scm.com/docs/git-update-ref", "https://git-scm.com/docs/git-show-ref"],
+      "tags": ["git", "references"]
+    },
+    {
       "id": "git-non-fast-forward",
       "title": "The remote branch moved ahead",
       "summary": "Git rejected the push because it would discard commits already on the remote branch.",
