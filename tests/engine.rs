@@ -11,6 +11,31 @@ fn matches_a_specific_npm_failure() {
 }
 
 #[test]
+fn distinguishes_a_changed_git_ref_from_other_lock_failures() {
+    let catalog = Catalog::builtin().unwrap();
+    let engine = Engine::new(&catalog);
+    let diagnostics = engine.analyze(
+        "error: cannot lock ref 'refs/remotes/origin/topic': is at 1234abcd but expected 5678efab",
+    );
+
+    assert_eq!(diagnostics.len(), 1);
+    assert_eq!(diagnostics[0].id, "git-ref-value-mismatch");
+
+    for other in [
+        "fatal: cannot lock ref 'refs/heads/topic': File exists",
+        "error: cannot lock ref 'refs/heads/topic': Permission denied",
+        "item is at 1234abcd but expected 5678efab",
+    ] {
+        assert!(
+            engine
+                .analyze(other)
+                .iter()
+                .all(|d| d.id != "git-ref-value-mismatch")
+        );
+    }
+}
+
+#[test]
 fn does_not_guess_when_no_rule_matches() {
     let catalog = Catalog::builtin().unwrap();
     let diagnostics = Engine::new(&catalog).analyze("a completely unknown failure shape");

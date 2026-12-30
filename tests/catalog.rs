@@ -5,7 +5,7 @@ use exitsplain::Catalog;
 #[test]
 fn builtin_catalog_is_valid_and_unique() {
     let catalog = Catalog::builtin().expect("built-in catalog should load");
-    assert_eq!(catalog.len(), 28);
+    assert_eq!(catalog.len(), 29);
 
     let mut ids = HashSet::new();
     for rule in catalog.rules() {
